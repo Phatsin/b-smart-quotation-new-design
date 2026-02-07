@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; font-size: 14px; color: #333; }
+        .quotation-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .quotation-table th { background-color: #f2f2f2; border: 1px solid #ddd; padding: 10px; text-align: center; }
+        .quotation-table td { border: 1px solid #ddd; padding: 10px; vertical-align: top; }
+        
+        /* สไตล์สำหรับแยกรายละเอียดสินค้า */
+        .item-name { font-weight: bold; color: #000; margin-bottom: 5px; display: block; }
+        .item-spec { font-size: 12px; color: #666; list-style: none; padding: 0; margin: 0; }
+        .item-spec li { margin-bottom: 2px; }
+        .item-spec span { font-weight: bold; color: #444; }
+        
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .total-section { float: right; width: 300px; margin-top: 20px; }
+        .total-row { display: flex; justify-content: space-between; padding: 5px 0; }
+        .grand-total { border-top: 2px solid #333; font-weight: bold; font-size: 16px; margin-top: 5px; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>ใบเสนอราคา (ตัวอย่างโครงสร้างที่ควรจะเป็น)</h2>
+    <p><strong>โปรเจกต์:</strong> สิงหนาท ศูนย์รวมรถบ้าน | <strong>ลูกค้า:</strong> คุณแจ็ค</p>
+
+    <table class="quotation-table">
+        <thead>
+            <tr>
+                <th width="5%">ลำดับ</th>
+                <th width="45%">รายการ / รายละเอียดสินค้า</th>
+                <th width="10%">จำนวน</th>
+                <th width="10%">หน่วย</th>
+                <th width="15%">ราคาต่อหน่วย</th>
+                <th width="15%">ราคารวม</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>
+                    <span class="item-name">ตัวอักษรซิงค์ทำสี (ไซส์ L)</span>
+                    <ul class="item-spec">
+                        <li><span>สี:</span> น้ำเงิน (ทั่วไป)</li>
+                        <li><span>ความสูง:</span> 13.38 นิ้ว</li>
+                        <li><span>Option:</span> ไส้พลาสวูด 10 มม.</li>
+                    </ul>
+                </td>
+                <td class="text-center">19.00</td>
+                <td class="text-center">ตัว</td>
+                <td class="text-right">1,010.00</td>
+                <td class="text-right">19,190.00</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>
+                    <span class="item-name">ตัวอักษรซิงค์ทำสี (ไซส์ S)</span>
+                    <ul class="item-spec">
+                        <li><span>สี:</span> น้ำเงิน (ทั่วไป)</li>
+                        <li><span>ความสูง:</span> 7.48 นิ้ว</li>
+                        <li><span>Option:</span> ไส้พลาสวูด 10 มม.</li>
+                    </ul>
+                </td>
+                <td class="text-center">25.00</td>
+                <td class="text-center">ตัว</td>
+                <td class="text-right">520.00</td>
+                <td class="text-right">13,000.00</td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td>
+                    <span class="item-name">พิมพ์ไวนิลธรรมดา (DGI VE-3204)</span>
+                    <ul class="item-spec">
+                        <li><span>ขนาด:</span> 960 x 112.5 ซม.</li>
+                        <li><span>พื้นที่รวม:</span> 10.80 ตร.ม.</li>
+                        <li><span>หมายเหตุ:</span> ไม่รวมติดตั้ง</li>
+                    </ul>
+                </td>
+                <td class="text-center">1.00</td>
+                <td class="text-center">ผืน</td>
+                <td class="text-right">1,404.00</td>
+                <td class="text-right">1,404.00</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total-section">
+        <div class="total-row">
+            <span>รวมเป็นเงิน:</span>
+            <span>33,594.00</span>
+        </div>
+        <div class="total-row">
+            <span>ภาษีมูลค่าเพิ่ม 7%:</span>
+            <span>0.00</span>
+        </div>
+        <div class="total-row grand-total">
+            <span>รวมทั้งสิ้น:</span>
+            <span>33,594.00</span>
+        </div>
+    </div>
+
+</body>
+</html>

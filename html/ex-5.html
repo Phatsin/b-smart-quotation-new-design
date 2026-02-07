@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap');
+        body { font-family: 'Sarabun', sans-serif; font-size: 13px; color: #333; line-height: 1.5; margin: 0; padding: 20px; background: #fff; }
+        
+        .divider-blank { border: none; height: 20px; margin: 0; background: transparent; }
+        .quote-container { max-width: 1000px; margin: auto; padding: 40px; border: 1px solid #ddd; }
+        
+        /* Header Section */
+        .header-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; border-bottom: 2px solid #333; padding-bottom: 10px; }
+        .company-info { vertical-align: top; width: 60%; }
+        .company-info h1 { font-size: 18px; margin: 0; color: #2c3e50; }
+        .company-details { font-size: 12px; margin-top: 5px; color: #555; }
+        
+        .doc-title-box { width: 40%; text-align: right; vertical-align: top; }
+        .doc-title-th { font-size: 22px; font-weight: bold; margin: 0; }
+        .doc-title-en { font-size: 18px; margin: 0; color: #666; }
+
+        /* Customer & Info Section */
+        .info-section { width: 100%; border-collapse: collapse; margin-bottom: 25px; font-size: 12px; }
+        .info-section td { padding: 4px 8px; vertical-align: top; border: 1px solid #eee; }
+        .label { font-weight: bold; background-color: #fcfcfc; width: 15%; }
+        .value { width: 35%; }
+
+        /* ตารางหลัก */
+        .table-main { width: 100%; border-collapse: collapse; }
+        .table-main > thead > tr > th { border: 1px solid #ccc; background: #f2f2f2; padding: 10px; font-size: 13px; }
+        .table-main > tbody > tr > td { border: 1px solid #ccc; padding: 20px 15px; vertical-align: top; }
+        
+        .job-title { font-weight: bold; font-size: 16px; display: block; margin-bottom: 10px; color: #2c3e50; border-left: 5px solid #2c3e50; padding-left: 10px; }
+
+        /* การจัดกลุ่มหมวดหมู่ย่อย */
+        .category-header { font-weight: bold; background-color: #f8f9fa; color: #2c3e50; font-size: 12px; padding: 6px 12px; border: 1px solid #ddd; border-bottom: none; display: inline-block; }
+        
+        .sub-table { width: 100%; border-collapse: collapse; table-layout: fixed; background-color: #fff; border: 1px solid #ddd; }
+        .sub-table th { background: #fafafa; padding: 6px 8px; font-size: 11px; color: #666; border: 1px solid #ddd; }
+        .sub-table td { border: 1px solid #ddd; padding: 8px !important; font-size: 12px; vertical-align: top; }
+        
+        .col-sub-desc { width: auto; }
+        .col-sub-qty { width: 60px; }
+        .col-sub-uom { width: 60px; }
+        .col-sub-price { width: 100px; }
+        .col-sub-total { width: 110px; }
+
+        .row-sub-total { background-color: #fdfdfd; font-weight: bold; }
+        .detail-text { display: block; color: #777; font-size: 11px; font-weight: normal; margin-top: 2px; line-height: 1.2; }
+        
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+
+        .project-total-row { background-color: #f2f2f2; font-weight: bold; font-size: 14px; }
+        .project-total-row td { border: 1px solid #ccc; padding: 10px 15px !important; }
+        
+        /* สรุปยอดท้ายใบ */
+        .footer-section { display: flex; justify-content: flex-end; margin-top: 25px; }
+        .summary-table { width: 320px; }
+        .summary-row { display: flex; justify-content: space-between; padding: 5px 0; }
+        .grand-total { border-top: 2px solid #333; margin-top: 10px; padding-top: 10px; font-weight: bold; font-size: 20px; color: #d35400; }
+    </style>
+</head>
+<body>
+
+<div class="quote-container">
+    <table class="header-table">
+        <tr>
+            <td class="company-info">
+                <h1>บริษัท ที.เอส.พรินท์ติ้ง 2002 จำกัด (สำนักงานใหญ่)</h1>
+                <div class="company-details">
+                    เลขประจำตัวผู้เสียภาษี : 0655545000059<br>
+                    276/20 ถ.พิชัยสงคราม ต.ในเมือง อ.เมืองพิษณุโลก จ.พิษณุโลก 65000<br>
+                    โทรศัพท์ : 055-302-123 &nbsp; แฟกซ์ : 055-302-123<br>
+                    Email : bsmart_center@hotmail.com
+                </div>
+            </td>
+            <td class="doc-title-box">
+                <p class="doc-title-th">ใบเสนอราคา</p>
+                <p class="doc-title-en">Quotation</p>
+            </td>
+        </tr>
+    </table>
+
+    <table class="info-section">
+        <tr>
+            <td class="label">รหัสลูกค้า</td>
+            <td class="value">CUS-007523</td>
+            <td class="label">เลขที่เอกสาร</td>
+            <td class="value"><strong>QA-64-00394-01</strong></td>
+        </tr>
+        <tr>
+            <td class="label">ชื่อลูกค้า</td>
+            <td class="value">ทรัพย์ไพรวัลย์รีสอร์ท</td>
+            <td class="label">วันที่</td>
+            <td class="value">27 ม.ค. 2564 12:06 น.</td>
+        </tr>
+        <tr>
+            <td class="label">ที่อยู่</td>
+            <td class="value">-</td>
+            <td class="label">ชื่อผู้ติดต่อ</td>
+            <td class="value">คุณกระแต</td>
+        </tr>
+        <tr>
+            <td class="label">โทรศัพท์</td>
+            <td class="value">-</td>
+            <td class="label">เบอร์โทรติดต่อ</td>
+            <td class="value">084-6726743</td>
+        </tr>
+        <tr>
+            <td class="label">Email ลูกค้า</td>
+            <td class="value">-</td>
+            <td class="label">Line / อื่นๆ</td>
+            <td class="value">-</td>
+        </tr>
+    </table>
+
+    <table class="table-main">
+        <tbody>
+            <tr>
+                <td>
+                    <span class="job-title">โครงการ: สติกเกอร์ติดรถ Toyota Vigo</span>
+                    
+                    <div class="category-group">
+                        <div class="category-header">งาน: พิมพ์สติกเกอร์ 3M Outdoor</div>
+                        <table class="sub-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-sub-desc">รายละเอียดชิ้นงาน</th>
+                                    <th class="col-sub-qty">จำนวน</th>
+                                    <th class="col-sub-uom">หน่วย</th>
+                                    <th class="col-sub-price">ราคาหน่วยละ</th>
+                                    <th class="col-sub-total">ราคารวม</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>สติกเกอร์ติดรถ <span class="detail-text">คาดข้างรถยาว 500 x 76.5 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">1,195.00</td><td class="text-right">2,390.00</td></tr>
+                                <tr><td>สติกเกอร์ติดรถ <span class="detail-text">แถบคาดฝาท้าย 235 x 35 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">1,195.00</td><td class="text-right">2,390.00</td></tr>
+                                <tr><td>สติกเกอร์ติดรถ <span class="detail-text">กราฟิกข้างกระบะใหญ่ 130 x 125 cm</span></td><td class="text-center">1</td><td class="text-center">ชิ้น</td><td class="text-right">1,195.00</td><td class="text-right">1,195.00</td></tr>
+                                <tr><td>สติกเกอร์ติดรถ <span class="detail-text">โลโก้ฝากระโปรงหน้า 127 x 105 cm</span></td><td class="text-center">1</td><td class="text-center">ชิ้น</td><td class="text-right">1,195.00</td><td class="text-right">1,195.00</td></tr>
+                                <tr><td>สติกเกอร์ติดรถ <span class="detail-text">โลโก้ประตูหน้า 91.5 x 76.5 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">1,195.00</td><td class="text-right">2,390.00</td></tr>
+                                <tr><td>สติกเกอร์ติดรถ <span class="detail-text">งานกราฟิกเสริม/หลังคา 235 x 127 cm</span></td><td class="text-center">1</td><td class="text-center">ชิ้น</td><td class="text-right">2,090.00</td><td class="text-right">2,090.00</td></tr>
+                                <tr class="row-sub-total">
+                                    <td colspan="4" class="text-right">ยอดรวม</td>
+                                    <td class="text-right">11,650.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <hr class="divider-blank"/>
+
+                    <div class="category-group">
+                        <div class="category-header">งาน: เคลือบและบริการติดตั้ง</div>
+                        <table class="sub-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-sub-desc">รายละเอียดชิ้นงาน</th>
+                                    <th class="col-sub-qty">จำนวน</th>
+                                    <th class="col-sub-uom">หน่วย</th>
+                                    <th class="col-sub-price">ราคาหน่วยละ</th>
+                                    <th class="col-sub-total">ราคารวม</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="col-sub-desc">งานเคลือบสติกเกอร์ใส 3M <span class="detail-text">กันรอย/UV พื้นที่ 16.75 ตร.ม.</span></td><td class="col-sub-qty text-center">9</td><td class="col-sub-uom text-center">ชิ้น</td><td class="col-sub-price text-right">317.00</td><td class="col-sub-total text-right">2,853.00</td></tr>
+                                <tr><td>บริการลอกสติกเกอร์เดิมและติดตั้งใหม่ <span class="detail-text">Toyota Vigo</span></td><td class="text-center">1</td><td class="text-center">คัน</td><td class="text-right">5,000.00</td><td class="text-right">5,000.00</td></tr>
+                                <tr class="row-sub-total">
+                                    <td colspan="4" class="text-right">ยอดรวม</td>
+                                    <td class="text-right">7,853.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+            <tr class="project-total-row">
+                <td class="text-right">ยอดรวม 19,503.00</td>
+            </tr>
+
+            <tr>
+                <td>
+                    <span class="job-title">โครงการ: สติกเกอร์ติดรถ Suzuki Carry</span>
+                    
+                    <div class="category-group">
+                        <div class="category-header">งาน: พิมพ์สติกเกอร์ 3M Outdoor</div>
+                        <table class="sub-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-sub-desc">รายละเอียดชิ้นงาน</th>
+                                    <th class="col-sub-qty">จำนวน</th>
+                                    <th class="col-sub-uom">หน่วย</th>
+                                    <th class="col-sub-price">ราคาหน่วยละ</th>
+                                    <th class="col-sub-total">ราคารวม</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>สติกเกอร์ติดรถ <span class="detail-text">แถบชื่อข้างกระบะ 226 x 38 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">581.00</td><td class="text-right">1,162.00</td></tr>
+                                <tr><td>สติกเกอร์ติดรถ <span class="detail-text">หุ้มหลังคาห้องโดยสาร 180 x 86.5 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">581.00</td><td class="text-right">1,162.00</td></tr>
+                                <tr><td>สติกเกอร์ติดรถ <span class="detail-text">แถบขอบกระจก/ประตู 226 x 15.24 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">581.00</td><td class="text-right">1,162.00</td></tr>
+                                <tr><td>สติกเกอร์ติดรถ <span class="detail-text">เต็มแผงหน้ารถ 127 x 95 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">581.00</td><td class="text-right">1,162.00</td></tr>
+                                <tr><td>สติกเกอร์ติดรถ <span class="detail-text">โลโก้ท้าย/บังโคลน 89 x 20 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">581.00</td><td class="text-right">1,162.00</td></tr>
+                                <tr class="row-sub-total">
+                                    <td colspan="4" class="text-right">ยอดรวม</td>
+                                    <td class="text-right">5,810.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <hr class="divider-blank"/>
+
+                    <div class="category-group">
+                        <div class="category-header">งาน: เคลือบและบริการติดตั้ง</div>
+                        <table class="sub-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-sub-desc">รายละเอียดชิ้นงาน</th>
+                                    <th class="col-sub-qty">จำนวน</th>
+                                    <th class="col-sub-uom">หน่วย</th>
+                                    <th class="col-sub-price">ราคาหน่วยละ</th>
+                                    <th class="col-sub-total">ราคารวม</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="col-sub-desc">งานเคลือบสติกเกอร์ใส 3M <span class="detail-text">กันรอย/UV พื้นที่ 8.69 ตร.ม.</span></td><td class="col-sub-qty text-center">10</td><td class="col-sub-uom text-center">ชิ้น</td><td class="col-sub-price text-right">157.00</td><td class="col-sub-total text-right">1,570.00</td></tr>
+                                <tr><td>บริการลอกสติกเกอร์เดิมและติดตั้งใหม่ <span class="detail-text">Suzuki Carry</span></td><td class="text-center">1</td><td class="text-center">คัน</td><td class="text-right">5,000.00</td><td class="text-right">5,000.00</td></tr>
+                                <tr class="row-sub-total">
+                                    <td colspan="4" class="text-right">ยอดรวม</td>
+                                    <td class="text-right">6,570.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+            <tr class="project-total-row">
+                <td class="text-right">ยอดรวม 12,380.00</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer-section">
+        <div class="summary-table">
+            <div class="summary-row"><span>ยอดรวมก่อนภาษี</span><span>29,797.20</span></div>
+            <div class="summary-row"><span>ภาษีมูลค่าเพิ่ม 7%</span><span>2,085.80</span></div>
+            <div class="summary-row grand-total"><span>ยอดรวมสุทธิ</span><span>31,883.00</span></div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

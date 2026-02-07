@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap');
+        body { font-family: 'Sarabun', sans-serif; font-size: 13px; color: #333; line-height: 1.5; margin: 0; padding: 0px; background: #fff; }
+        
+        .divider-blank { border: none; height: 20px; margin: 0; background: transparent; }
+        .quote-container { max-width: 1000px; margin: auto; padding: 0px; }
+        
+        /* Header Section */
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #999;
+            padding-bottom: 10px;
+        }
+
+        .logo-box {
+            height: 110px; /* ปรับขนาดตามต้องการ */
+            width: 110px;
+            vertical-align: top;
+        }
+        .logo-box img {
+            height: 100px;
+            display: block;
+        }
+
+
+        .company-info { vertical-align: top; }
+        .company-info h1 { font-size: 18px; margin: 0; color: #2c3e50; }
+        .company-details { font-size: 12px; margin-top: 5px; color: #555; }
+        
+        .doc-title-box { text-align: right; vertical-align: top; }
+        .doc-title-th { font-size: 22px; font-weight: bold; margin: 0; }
+        .doc-title-en { font-size: 18px; margin: 0; color: #666; }
+
+        /* Customer & Info Section */
+        .info-section { 
+            width: 99.8%; /* ลดลงเพื่อไม่ให้เส้นขอบโดนขอบกระดาษ PDF ตัด */
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            font-size: 12px;
+        }
+        .info-section td { padding: 4px 8px; vertical-align: top; border: 1px solid #eee; }
+        .label { font-weight: bold; background-color: #fcfcfc; width: 15%; }
+        .value { width: 35%; }
+
+        /* ตารางหลัก */
+        .table-main {
+            width: 99.8%; /* ลดลงเพื่อไม่ให้เส้นขอบโดนขอบกระดาษ PDF ตัด */
+            margin: 0 auto; /* จัดกลาง */
+            border-collapse: separate; 
+            border-spacing: 0; 
+            border-left: 1px solid #ccc;
+            border-top: 1px solid #ccc;
+            /* เพิ่มสิ่งนี้เข้าไปช่วย */
+            box-sizing: border-box;
+        }
+
+        .table-main > thead > tr > th {
+            border-right: 1px solid #ccc;
+            border-bottom: 1px solid #ccc;
+            background: #f2f2f2;
+            padding: 10px;
+        }
+
+        .table-main > tbody > tr > td {
+            border-left: none; 
+            /* หากยังบาง ให้เพิ่มความเข้มของสีเฉพาะเส้นขวา */
+            border-right: 1px solid #ccc; 
+            border-bottom: none;
+            padding: 20px 15px;
+            vertical-align: top;
+        }
+
+        /* เส้นล่างสุด */
+        .table-main > tbody > tr:last-child > td {
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .job-title { font-weight: bold; font-size: 16px; display: block; margin-bottom: 10px; color: #2c3e50; border-left: 5px solid #2c3e50; padding-left: 10px; }
+
+        /* การจัดกลุ่มหมวดหมู่ย่อย */
+        .category-header { font-weight: bold; background-color: #f8f9fa; color: #2c3e50; font-size: 12px; padding: 6px 12px; border: 1px solid #ddd; border-bottom: none; display: inline-block; }
+        
+        .sub-table { width: 100%; border-collapse: collapse; table-layout: fixed; background-color: #fff; border: 1px solid #ddd; }
+        .sub-table th { background: #fafafa; padding: 6px 8px; font-size: 11px; color: #666; border: 1px solid #ddd; }
+        .sub-table td { border: 1px solid #ddd; padding: 8px !important; font-size: 12px; vertical-align: top; }
+        
+        .col-sub-desc { width: auto; }
+        .col-sub-qty { width: 60px; }
+        .col-sub-uom { width: 60px; }
+        .col-sub-price { width: 100px; }
+        .col-sub-total { width: 110px; }
+
+        .row-sub-total { background-color: #fdfdfd; font-weight: bold; }
+        .detail-text { display: block; color: #777; font-size: 11px; font-weight: normal; margin-top: 2px; line-height: 1.2; }
+        
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+
+        .project-total-row { background-color: #f2f2f2; font-weight: bold; font-size: 14px; border-bottom: 1px solid #ccc; }
+        .project-total-row td { border-bottom: 1px solid #ccc !important; padding: 10px 15px !important; }
+        
+        /* Footer Section */
+        .footer-section { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-top: 10px; 
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .remarks-box { 
+            width: 60%; 
+            font-size: 11px; 
+            color: #444; 
+            line-height: 1.6;
+            padding: 10px;
+            border: 1px solid #f2f2f2;
+            border-radius: 4px;
+            background-color: #fafafa;
+        }
+
+        .remarks-title {
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 5px;
+            display: block;
+            color: #333;
+        }
+
+        .summary-table { width: 35%; }
+        .summary-row { display: flex; justify-content: space-between; padding: 4px 0; }
+        .summary-row span:last-child { font-weight: bold; }
+        
+        .grand-total { 
+            border-top: 2px solid #2c3e50; 
+            margin-top: 10px; 
+            padding-top: 10px; 
+            font-weight: bold; 
+            font-size: 18px; 
+            color: #d35400; 
+        }
+
+        /* Signature Section */
+        /* บังคับไม่ให้เกิดการตัดหน้ากลางตารางลายเซ็น */
+        .signature-section {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            table-layout: fixed;
+            
+            /* คำสั่งสำคัญ: ป้องกันการแยกหน้า */
+            page-break-inside: avoid; /* สำหรับ Browser เก่า/Chromium */
+            break-inside: avoid;      /* มาตรฐานใหม่ */
+        }
+
+        /* ป้องกันการตัดหน้าในระดับแถว (เผื่อไว้) */
+        .signature-section tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        /* ถ้าใช้ Puppeteer บางครั้งต้องครอบด้วย div อีกชั้นเพื่อให้ break-inside ทำงานแม่นยำขึ้น */
+        .signature-wrapper {
+            width: 100%;
+            page-break-inside: avoid;
+            break-inside: avoid;
+            display: block; /* บังคับให้เป็น block element */
+        }
+        .signature-box {
+            width: 30%; /* ปรับความกว้างให้พอดี 3 ช่อง */
+            text-align: center;
+            vertical-align: bottom;
+        }
+        .signature-line {
+            border-bottom: 1px dotted #333; /* ใช้เส้นไข่ปลาให้ดูซอฟต์ลง */
+            width: 90%;
+            margin: 0 auto 10px;
+            height: 100px; /* เพิ่มพื้นที่สำหรับเซ็นชื่อ */
+        }
+        .signature-name {
+            font-size: 11px;
+            color: #444;
+            line-height: 1.6;
+            margin-top: 30px;
+        }
+        .signature-detail {
+            font-size: 11px;
+            color: #444;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+        .signature-label {
+            font-size: 11px;
+            color: #444;
+            line-height: 1.6;
+        }
+        .space-between {
+            width: 5%;
+        }
+    </style>
+</head>
+<body>
+    <div class="quote-container">
+        <table class="header-table">
+            <tr>
+                <td class="logo-box">
+                    <img src = "data:image/png;base64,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" />
+                </td>
+                <td class="company-info">
+                    <h1>บริษัท ที.เอส.พรินท์ติ้ง 2002 จำกัด (สำนักงานใหญ่)</h1>
+                    <div class="company-details">
+                        เลขประจำตัวผู้เสียภาษี : 0655545000059<br>
+                        276/20 ถ.พิชัยสงคราม ต.ในเมือง อ.เมืองพิษณุโลก จ.พิษณุโลก 65000<br>
+                        โทรศัพท์ : 055-302-123 &nbsp; แฟกซ์ : 055-302-123<br>
+                        Email : bsmart_center@hotmail.com
+                    </div>
+                </td>
+                <td class="doc-title-box">
+                    <p class="doc-title-th">ใบเสนอราคา</p>
+                    <p class="doc-title-en">Quotation</p>
+                </td>
+            </tr>
+        </table>
+
+        <table class="info-section">
+            <tr>
+                <td class="label">รหัสลูกค้า</td>
+                <td class="value">CUS-007523</td>
+                <td class="label">เลขที่เอกสาร</td>
+                <td class="value"><strong>QA-64-00394-01</strong></td>
+            </tr>
+            <tr>
+                <td class="label">ชื่อลูกค้า</td>
+                <td class="value">ทรัพย์ไพรวัลย์รีสอร์ท</td>
+                <td class="label">วันที่</td>
+                <td class="value">27 ม.ค. 2564 12:06 น.</td>
+            </tr>
+            <tr>
+                <td class="label">ที่อยู่</td>
+                <td class="value">-</td>
+                <td class="label">ชื่อผู้ติดต่อ</td>
+                <td class="value">คุณกระแต</td>
+            </tr>
+            <tr>
+                <td class="label">โทรศัพท์</td>
+                <td class="value">-</td>
+                <td class="label">เบอร์โทรติดต่อ</td>
+                <td class="value">084-6726743</td>
+            </tr>
+            <tr>
+                <td class="label">Email ลูกค้า</td>
+                <td class="value">-</td>
+                <td class="label">Line / อื่นๆ</td>
+                <td class="value">-</td>
+            </tr>
+        </table>
+
+        <table class="table-main">
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="job-title">โครงการ: สติกเกอร์ติดรถ Toyota Vigo</span>
+                        
+                        <div class="category-group">
+                            <div class="category-header">งาน: พิมพ์สติกเกอร์ 3M</div>
+                            <table class="sub-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sub-desc">รายละเอียดชิ้นงาน</th>
+                                        <th class="col-sub-qty">จำนวน</th>
+                                        <th class="col-sub-uom">หน่วย</th>
+                                        <th class="col-sub-price">ราคาหน่วยละ</th>
+                                        <th class="col-sub-total">ราคารวม</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">คาดข้างรถยาว 500 x 76.5 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">1,507.00</td><td class="text-right">3,014.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">แถบคาดฝาท้าย 235 x 35 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">324.00</td><td class="text-right">648.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">กราฟิกข้างกระบะใหญ่ 130 x 125 cm</span></td><td class="text-center">1</td><td class="text-center">ชิ้น</td><td class="text-right">640.00</td><td class="text-right">640.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">โลโก้ฝากระโปรงหน้า 127 x 105 cm</span></td><td class="text-center">1</td><td class="text-center">ชิ้น</td><td class="text-right">525.00</td><td class="text-right">525.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">โลโก้ประตูหน้า 91.5 x 76.5 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">275.00</td><td class="text-right">550.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">งานกราฟิกเสริม/หลังคา 235 x 127 cm</span></td><td class="text-center">1</td><td class="text-center">ชิ้น</td><td class="text-right">6,273.00</td><td class="text-right">6,273.00</td></tr>
+                                    <tr class="row-sub-total">
+                                        <td colspan="4" class="text-right">ยอดรวม</td>
+                                        <td class="text-right">11,650.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <hr class="divider-blank"/>
+
+                        <div class="category-group">
+                            <div class="category-header">งาน: เคลือบสติกเกอร์ใส 3M และบริการติดตั้ง</div>
+                            <table class="sub-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sub-desc">รายละเอียดชิ้นงาน</th>
+                                        <th class="col-sub-qty">จำนวน</th>
+                                        <th class="col-sub-uom">หน่วย</th>
+                                        <th class="col-sub-price">ราคาหน่วยละ</th>
+                                        <th class="col-sub-total">ราคารวม</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">คาดข้างรถยาว 500 x 76.5 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">651.00</td><td class="text-right">1,302.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">แถบคาดฝาท้าย 235 x 35 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">140.00</td><td class="text-right">280.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">กราฟิกข้างกระบะใหญ่ 130 x 125 cm</span></td><td class="text-center">1</td><td class="text-center">ชิ้น</td><td class="text-right">276.00</td><td class="text-right">276.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">โลโก้ฝากระโปรงหน้า 127 x 105 cm</span></td><td class="text-center">1</td><td class="text-center">ชิ้น</td><td class="text-right">227.00</td><td class="text-right">227.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">โลโก้ประตูหน้า 91.5 x 76.5 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">119.00</td><td class="text-right">238.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">งานกราฟิกเสริม/หลังคา 235 x 127 cm</span></td><td class="text-center">1</td><td class="text-center">ชิ้น</td><td class="text-right">530.00</td><td class="text-right">530.00</td></tr>
+                                    <tr><td>บริการลอกสติกเกอร์เดิมและติดตั้งใหม่ <span class="detail-text">Toyota Vigo</span></td><td class="text-center">1</td><td class="text-center">คัน</td><td class="text-right">5,000.00</td><td class="text-right">5,000.00</td></tr>
+                                    <tr class="row-sub-total">
+                                        <td colspan="4" class="text-right">ยอดรวม</td>
+                                        <td class="text-right">7,853.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+                <tr class="project-total-row">
+                    <td class="text-right">ยอดรวม 19,503.00</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="job-title">โครงการ: สติกเกอร์ติดรถ Suzuki Carry</span>
+                        
+                        <div class="category-group">
+                            <div class="category-header">งาน: พิมพ์สติกเกอร์ 3M</div>
+                            <table class="sub-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sub-desc">รายละเอียดชิ้นงาน</th>
+                                        <th class="col-sub-qty">จำนวน</th>
+                                        <th class="col-sub-uom">หน่วย</th>
+                                        <th class="col-sub-price">ราคาหน่วยละ</th>
+                                        <th class="col-sub-total">ราคารวม</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">แถบชื่อข้างกระบะ 226 x 38 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">581.00</td><td class="text-right">1,162.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">หุ้มหลังคาห้องโดยสาร 180 x 86.5 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">1,053.00</td><td class="text-right">2,106.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">แถบขอบกระจก/ประตู 226 x 15.24 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">233.00</td><td class="text-right">466.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">เต็มแผงหน้ารถ 127 x 95 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">816.00</td><td class="text-right">1,632.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">โลโก้ท้าย/บังโคลน 89 x 20 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">222.00</td><td class="text-right">444.00</td></tr>
+                                    <tr class="row-sub-total">
+                                        <td colspan="4" class="text-right">ยอดรวม</td>
+                                        <td class="text-right">5,810.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <hr class="divider-blank"/>
+
+                        <div class="category-group">
+                            <div class="category-header">งาน: เคลือบสติกเกอร์ใส 3M และบริการติดตั้ง</div>
+                            <table class="sub-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sub-desc">รายละเอียดชิ้นงาน</th>
+                                        <th class="col-sub-qty">จำนวน</th>
+                                        <th class="col-sub-uom">หน่วย</th>
+                                        <th class="col-sub-price">ราคาหน่วยละ</th>
+                                        <th class="col-sub-total">ราคารวม</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">แถบชื่อข้างกระบะ 226 x 38 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">157.00</td><td class="text-right">314.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">หุ้มหลังคาห้องโดยสาร 180 x 86.5 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">285.00</td><td class="text-right">570.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">แถบขอบกระจก/ประตู 226 x 15.24 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">63.00</td><td class="text-right">126.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">เต็มแผงหน้ารถ 127 x 95 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">221.00</td><td class="text-right">442.00</td></tr>
+                                    <tr><td>สติกเกอร์ติดรถ <span class="detail-text">โลโก้ท้าย/บังโคลน 89 x 20 cm</span></td><td class="text-center">2</td><td class="text-center">ชิ้น</td><td class="text-right">59.00</td><td class="text-right">118.00</td></tr>
+                                    <tr><td>บริการลอกสติกเกอร์เดิมและติดตั้งใหม่ <span class="detail-text">Suzuki Carry</span></td><td class="text-center">1</td><td class="text-center">คัน</td><td class="text-right">5,000.00</td><td class="text-right">5,000.00</td></tr>
+                                    <tr class="row-sub-total">
+                                        <td colspan="4" class="text-right">ยอดรวม</td>
+                                        <td class="text-right">6,570.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+                <tr class="project-total-row">
+                    <td class="text-right">ยอดรวม 12,380.00</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer-section">
+            <div class="remarks-box">
+                <span class="remarks-title">หมายเหตุ :</span>
+                • กรุณามัดจำงาน 70% จากยอดสั่งซื้อ หรือแนบเอกสารใบสั่งจ้าง<br>
+                • โอนเงินเข้า <strong>ธ.กรุงเทพ สาขาห้าแยกโคกมะตูม เลขที่ 426-301-8790</strong><br>
+                • กำหนดยืนราคา 14 วัน<br>
+                • ระยะเวลาผลิตและติดตั้ง 7-15 วันหลังจากมัดจำ (ขึ้นอยู่กับประเภทสินค้า)<br>
+                • ส่วนงานราชการยอดตั้งเบิก 5,000 บาท ขึ้นไป<br>
+                • กรณียอดสั่งซื้อไม่ถึง 2,000 บาท กรุณาชำระเต็มจำนวนก่อนผลิต
+            </div>
+
+            <div class="summary-table">
+                <div class="summary-row"><span>ยอดรวมก่อนภาษี</span><span>29,797.20</span></div>
+                <div class="summary-row"><span>ภาษีมูลค่าเพิ่ม 7%</span><span>2,085.80</span></div>
+                <div class="summary-row grand-total"><span>ยอดรวมสุทธิ</span><span>31,883.00</span></div>
+            </div>
+        </div>
+
+        <div class="signature-wrapper">
+            <table class="signature-section">
+                <tr>
+                    <td class="signature-box">
+                        <div class="signature-label"><strong>ผู้สั่งซื้อ / ตกลงราคา</strong></div>
+                        <div class="signature-line"></div>
+                        <div class="signature-name">(............................................................................)</div>
+                        <div class="signature-detail">วันที่ ..............................................................</div>
+                    </td>
+                    <td class="space-between"></td>
+                    <td class="signature-box">
+                        <div class="signature-label"><strong>ผู้เสนอราคา</strong></div>
+                        <div class="signature-line"></div>
+                        <div class="signature-name">(............................................................................)</div>
+                        <div class="signature-detail">เจ้าหน้าที่ฝ่ายขาย</div>
+                    </td>
+                    <td class="space-between"></td>
+                    <td class="signature-box">
+                        <div class="signature-label"><strong>ผู้อนุมัติ</strong></div>
+                        <div class="signature-line"></div>
+                        <div class="signature-name">(............................................................................)</div>
+                        <div class="signature-detail">ผู้จัดการ / ผู้มีอำนาจลงนาม</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

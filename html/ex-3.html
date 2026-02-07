@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap');
+        body { font-family: 'Sarabun', sans-serif; font-size: 13px; color: #333; line-height: 1.5; margin: 0; padding: 20px; background: #fff; }
+        .quote-container { max-width: 900px; margin: auto; padding: 40px; border: 1px solid #ddd; }
+        
+        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 15px; margin-bottom: 25px; }
+        .company-info h1 { font-size: 18px; margin: 0; }
+        .doc-info { text-align: right; }
+
+        .table-main { width: 100%; border-collapse: collapse; }
+        .table-main th { border: 1px solid #ccc; background: #f2f2f2; padding: 10px; font-size: 13px; }
+        .table-main td { border: 1px solid #ccc; padding: 12px 10px; vertical-align: top; }
+        
+        .job-title { font-weight: bold; display: block; margin-bottom: 5px; }
+        .sub-item-list { margin: 5px 0 0 15px; padding: 0; list-style: none; font-size: 12px; color: #555; }
+        .sub-item-list li { margin-bottom: 3px; }
+        .dim { color: #888; }
+        
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        
+        .footer-section { display: flex; justify-content: flex-end; margin-top: 20px; }
+        .summary-table { width: 300px; }
+        .summary-row { display: flex; justify-content: space-between; padding: 5px 0; }
+        .grand-total { border-top: 2px solid #333; margin-top: 10px; padding-top: 10px; font-weight: bold; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+<div class="quote-container">
+    <div class="header">
+        <div class="company-info">
+            <h1>บริษัท ที.เอส.พรินท์ติ้ง 2002 จำกัด (สำนักงานใหญ่)</h1>
+            <p style="margin: 5px 0;">โครงการ: งานสติกเกอร์ทรัพย์ไพรวัลย์รีสอร์ท</p>
+        </div>
+        <div class="doc-info">
+            <h2 style="margin:0;">ใบเสนอราคา</h2>
+            <p style="margin: 5px 0;">เลขที่: QA-64-00394-01</p>
+            <p style="margin: 0;">วันที่: 27 มกราคม 2564</p>
+        </div>
+    </div>
+
+    <table class="table-main">
+        <thead>
+            <tr>
+                <th width="5%">#</th>
+                <th width="65%">รายละเอียดงาน</th>
+                <th width="10%">จำนวน</th>
+                <th width="20%">ราคารวม (บาท)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>
+                    <span class="job-title">งานสติกเกอร์ติดรถ Toyota Vigo</span>
+                    <ul class="sub-item-list">
+                        <li>• พิมพ์สติกเกอร์ 3M Outdoor <span class="dim">(500 x 76.5 cm)</span> x 2 ชิ้น</li>
+                        <li>• พิมพ์สติกเกอร์ 3M Outdoor <span class="dim">(235 x 35 cm)</span> x 2 ชิ้น</li>
+                        <li>• พิมพ์สติกเกอร์ 3M Outdoor <span class="dim">(130x125, 127x105, 91x76 cm)</span> x 4 ชิ้น</li>
+                        <li>• พิมพ์สติกเกอร์ 3M Outdoor <span class="dim">(235 x 127 cm)</span> x 1 ชิ้น</li>
+                        <li>• งานเคลือบใส 3M กันรอย/UV <span class="dim">(พื้นที่รวม 16.75 ตร.ม.)</span></li>
+                        <li>• บริการลอกสติกเกอร์เดิมและติดตั้งใหม่</li>
+                    </ul>
+                </td>
+                <td class="text-center">1 คัน</td>
+                <td class="text-right">19,503.76</td>
+            </tr>
+
+            <tr>
+                <td class="text-center">2</td>
+                <td>
+                    <span class="job-title">งานสติกเกอร์ติดรถ Suzuki Carry</span>
+                    <ul class="sub-item-list">
+                        <li>• พิมพ์สติกเกอร์ 3M Outdoor <span class="dim">(226 x 38 cm)</span> x 2 ชิ้น</li>
+                        <li>• พิมพ์สติกเกอร์ 3M Outdoor <span class="dim">(180 x 86.5 cm)</span> x 2 ชิ้น</li>
+                        <li>• พิมพ์สติกเกอร์ 3M Outdoor <span class="dim">(226x15, 127x95, 89x20 cm)</span> x 6 ชิ้น</li>
+                        <li>• งานเคลือบใส 3M กันรอย/UV <span class="dim">(พื้นที่รวม 8.69 ตร.ม.)</span></li>
+                        <li>• บริการลอกสติกเกอร์เดิมและติดตั้งใหม่</li>
+                    </ul>
+                </td>
+                <td class="text-center">1 คัน</td>
+                <td class="text-right">12,379.24</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer-section">
+        <div class="summary-table">
+            <div class="summary-row"><span>รวมเป็นเงินก่อนภาษี</span><span>31,883.00</span></div>
+            <div class="summary-row"><span>ภาษีมูลค่าเพิ่ม 7%</span><span>2,231.81</span></div>
+            <div class="summary-row grand-total"><span>ยอดรวมสุทธิ</span><span>34,114.81</span></div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
